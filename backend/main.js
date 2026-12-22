@@ -1,3 +1,4 @@
+
 const express = require("express");
 const app = express();
 const cors = require("cors");
@@ -24,7 +25,13 @@ app.use("/orders", ordersRoute);
 // Error handling
 app.use(errorHandler);
 
-dns.setServers(["8.8.8.8","8.8.4.4"]);
+// Health Route
+app.get("/health", (req, res) => {
+    res.send("ShopNest API - Status: Running..");
+});
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 // Connect to MongoDB, then start the server
 const startServer = async () => {
     await dbConnection();
